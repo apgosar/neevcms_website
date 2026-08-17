@@ -1,0 +1,134 @@
+.section {
+  background: var(--bg-surface);
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.comparisonTable {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: var(--bg-base);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.tableHeader {
+  display: grid;
+  grid-template-columns: 280px 1fr 1fr;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.thTask, .thBefore, .thAfter {
+  padding: 1.25rem 2rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.thTask {
+  color: var(--text-primary);
+}
+
+.thBefore {
+  color: #f87171;
+}
+
+.thAfter {
+  color: #34d399;
+}
+
+.tableBody {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 280px 1fr 1fr;
+  border-bottom: 1px solid var(--border-subtle);
+  background: transparent;
+  transition: background 0.2s;
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.row:hover {
+  background: rgba(255, 255, 255, 0.01);
+}
+
+.cellTask, .cellBefore, .cellAfter {
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.cellTask {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.cellBefore {
+  color: var(--text-secondary);
+}
+
+.cellAfter {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.iconPain {
+  color: #ef4444; /* Red cross */
+  flex-shrink: 0;
+}
+
+.iconSolution {
+  color: #10b981; /* Green tick */
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .tableHeader, .row {
+    grid-template-columns: 200px 1fr 1fr;
+  }
+  .cellTask, .cellBefore, .cellAfter {
+    padding: 1.25rem 1rem;
+  }
+  .thTask, .thBefore, .thAfter {
+    padding: 1.25rem 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .tableHeader { display: none; }
+  
+  .row {
+    grid-template-columns: 1fr;
+    padding: 1.5rem;
+    gap: 0.75rem;
+  }
+  
+  .cellTask, .cellBefore, .cellAfter {
+    padding: 0;
+  }
+  
+  .cellTask {
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+  }
+}

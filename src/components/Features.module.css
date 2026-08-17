@@ -1,0 +1,133 @@
+.section {
+  background: var(--bg-base);
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.subtitle {
+  margin: 0 auto;
+}
+
+/* Bento Grid */
+.bentoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  max-width: 1024px;
+  margin: 0 auto;
+}
+
+.bentoCard {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.3s;
+}
+
+.bentoCard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--border-strong);
+}
+
+.colSpan2 {
+  grid-column: span 2;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.iconWrap {
+  width: 40px;
+  height: 40px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-base);
+}
+
+.cardTitle {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.cardDesc {
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  flex: 1;
+}
+
+/* Abstract Visuals */
+.visualDemand {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: var(--bg-base);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.docLine {
+  height: 6px;
+  background: var(--bg-elevated);
+  border-radius: 3px;
+}
+
+.docBtn {
+  margin-top: 0.5rem;
+  height: 24px;
+  width: 100px;
+  background: var(--accent-base);
+  border-radius: 4px;
+  opacity: 0.8;
+}
+
+.visualChart {
+  margin-top: 2rem;
+  height: 120px;
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  padding: 0 1.5rem;
+}
+
+.chartBar {
+  flex: 1;
+  background: var(--bg-elevated);
+  border-radius: 4px 4px 0 0;
+  transition: height 0.5s;
+}
+
+@media (max-width: 900px) {
+  .bentoGrid { grid-template-columns: repeat(2, 1fr); }
+  .colSpan2 { grid-column: span 2; }
+}
+
+@media (max-width: 600px) {
+  .bentoGrid { grid-template-columns: 1fr; }
+  .colSpan2 { grid-column: span 1; }
+}
